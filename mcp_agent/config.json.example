@@ -1,0 +1,23 @@
+{
+  "name": "YOUR_APP_NAME",
+  "clientId": "YOUR_FACTSET_CLIENT_ID",
+  "clientAuthType": "Confidential Client Application - Machine Authorization",
+  "owners": [
+    "YOUR_OWNER"
+  ],
+  "jwk": {
+    "kty": "RSA",
+    "use": "sig",
+    "alg": "RS256",
+    "kid": "YOUR_KEY_ID",
+    "d": "YOUR_PRIVATE_KEY_PARAM_D",
+    "n": "YOUR_PRIVATE_KEY_PARAM_N",
+    "e": "YOUR_PRIVATE_KEY_PARAM_E",
+    "p": "YOUR_PRIVATE_KEY_PARAM_P",
+    "q": "YOUR_PRIVATE_KEY_PARAM_Q",
+    "dp": "YOUR_PRIVATE_KEY_PARAM_DP",
+    "dq": "YOUR_PRIVATE_KEY_PARAM_DQ",
+    "qi": "YOUR_PRIVATE_KEY_PARAM_QI"
+  },
+  "wellKnownUri": "https://auth.factset.com/.well-known/openid-configuration"
+}

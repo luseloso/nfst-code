@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ADK
+.adk/
+mcp_agent/.adk/
+evaluation/.adk/
+
+# Local Configuration & Secrets
+config.json
+mcp_agent/config.json
+.env
+mcp_agent/.env
+debug_mcp.py
+
+# Logs
+*.log
+
+# Generated Files
+*.pdf
+deployment_archive/

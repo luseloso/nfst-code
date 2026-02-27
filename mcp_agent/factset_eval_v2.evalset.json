@@ -1,0 +1,242 @@
+{
+  "eval_set_id": "factset_eval_v2",
+  "name": "factset_eval_v2",
+  "creation_timestamp": 1709251200,
+  "eval_cases": [
+    {
+      "eval_id": "apple_price_check",
+      "conversation": [
+        {
+          "invocation_id": "inv_1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What is the current price of Apple (AAPL)?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "The current price of Apple (AAPL) is..."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "FactSet_GlobalPrices",
+                "args": {
+                  "data_type": "prices",
+                  "ids": [
+                    "AAPL-US"
+                  ],
+                  "startDate": "2026-01-27",
+                  "endDate": "2026-01-27"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "microsoft_ceo_check",
+      "conversation": [
+        {
+          "invocation_id": "inv_2",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Who is the CEO of Microsoft?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Satya Nadella"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "FactSet_People",
+                "args": {
+                  "data_type": "company_positions",
+                  "ids": [
+                    "MSFT-US"
+                  ],
+                  "position": "CEO"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "apple_ownership_check",
+      "conversation": [
+        {
+          "invocation_id": "inv_3",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Who are the top 10 institutional holders of Apple stock?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "The top institutional holders of Apple are..."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "FactSet_Ownership",
+                "args": {
+                  "topn": "10",
+                  "data_type": "security_holders",
+                  "ids": [
+                    "AAPL-US"
+                  ],
+                  "holderType": "F"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "microsoft_ma_check",
+      "conversation": [
+        {
+          "invocation_id": "inv_4",
+          "user_content": {
+            "parts": [
+              {
+                "text": "List all completed acquisitions made by Microsoft since 2023."
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Microsoft has acquired..."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "FactSet_MergersAcquisitions",
+                "args": {
+                  "data_type": "deals_by_company",
+                  "ids": [
+                    "MSFT-US"
+                  ],
+                  "startDate": "2023-01-01",
+                  "endDate": "2023-12-31"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "microsoft_earnings_call_check",
+      "conversation": [
+        {
+          "invocation_id": "inv_5",
+          "user_content": {
+            "parts": [
+              {
+                "text": "When was Microsoft's last earnings call?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Microsoft's last earnings call was on..."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "FactSet_CalendarEvents",
+                "args": {
+                  "symbols": [
+                    "MSFT-US"
+                  ],
+                  "startDateTime": "2025-10-27T00:00:00Z",
+                  "universeType": "Tickers",
+                  "endDateTime": "2026-01-27T23:59:59Z",
+                  "eventTypes": [
+                    "Earnings"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "google_price_check",
+      "conversation": [
+        {
+          "invocation_id": "inv_6",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What is the price of Google (GOOGL)?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "The current price of Google (GOOGL) is..."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "FactSet_GlobalPrices",
+                "args": {
+                  "data_type": "prices",
+                  "ids": [
+                    "GOOGL-US"
+                  ],
+                  "startDate": "2026-01-27"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
