@@ -9,9 +9,9 @@ from agent import root_agent
 def deploy_agent_engine_app():
     # load_dotenv()
 
-    GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")
+    GOOGLE_CLOUD_PROJECT = "nahespe-deploy"
     GOOGLE_CLOUD_LOCATION = "us-central1"
-    STAGING_BUCKET = "gs://" + os.getenv("STAGING_BUCKET")
+    STAGING_BUCKET = "gs://" + "factset-staging-v1"
     AGENT_DISPLAY_NAME = "Demo Factset MCP Root Agent"
 
     vertexai.init(

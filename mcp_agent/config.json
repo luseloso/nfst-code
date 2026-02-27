@@ -1,23 +1,23 @@
 {
-  "name": "Nicholas Hespe",
-  "clientId": "83be2781905440bca563b69148077fae",
-  "clientAuthType": "Confidential Client Application - Machine Authorization",
+  "name": "DemoFastsetMcpGE",
+  "clientId": "",
+  "clientAuthType": "",
   "owners": [
-    "GOOGLE_AI-2278601"
+    ""
   ],
   "jwk": {
     "kty": "RSA",
     "use": "sig",
     "alg": "RS256",
-    "kid": "5dae0f8ed0194871a962a121c180a122",
-    "d": "eA2cIFHxr8zZEZdR6AagJX1FGwDy5yPDo-gPGynWeIkF_B0J3JgZJhSyTh8AcL4UxNPtlt36YXUlRjnrkghk8u9v_LOEtwAi272GOgdHzqPKD_9S9QCfTfewEy8pOIh1897PF1jLJNEUnt8CghoejpRXcy3A1tis4YsK3uuMrcTADUscgFQm4b-2FNk9Ei5NihqYDsVspStdG4c1OI_sdm-MhG9Gk3n46hFWxptn-WYLR5OcEo1KQYt1lTK0yGqj4zN9Uz8bEMeTxYOQkxdaYfftDsqnbsCUwEOUBX5Lqe7_rj3f5OF72a1nEGF2_EzVmca_1KbG-PbwavwUUSdugQ",
-    "n": "zQLlbJ9pT9zWx4DpFtR4M_WO1_o5BRnHrBVP8oFWnLMh_K9XHTdqrPb4ggDRSqIF3N1Q9VZxy3XHbhkDUlOxymza7SVZ0J5X1g77UHgwESdfuFduBnRIMSQ1K2t22kvYwMg9utAb8l307ToOSEJISTwPr4_bGlT0Ge8xcQA5YAE94biPrCxLQJ1bugjYM_lhmTiDH4Uxv79J-O46wGLagP58umD62_3Vb5W08gvyyT587d6W4xCeO2VJgDO_argWT4NR0wgvqc8ZjCZXg1oZZLt5x3Gnfh9CkOCsHlNdjNIwYzqh4IuWYzRDCQhwo0r0uHCYeX_WYYom7329DFGmRw",
-    "e": "AQAB",
-    "p": "59NfjP6OAgqDkYsxVb8OR3jhRT3zqJHv9KMjPYuS5Qf7iNwPE0J0q4drmpatKkCwcb-vzr_204CfyrvouoSKdY8Cxuh6q2T4oYEL3vmuyV7rwIAiiDsqszApimYQ_ijP7NZgn9hmOdEDPjMFYXsb_3GHe2mpvCJE32wQPo4ulac",
-    "q": "4mO1dv0So025QW8pyK__E0sEhs6gtVw8hwLPWLoYKq_9V9GzZNAp1v4Rk50Ih7DfBNUnCHPwH2YxCujKwlVhDiz7VFjCfdpHczF9ZMMW2CiW249hAshTMODF8DRJyFDfm0kYgm8FuauEg97GAHTvbdXX7tbhMP7H6xZtub6_vmE",
-    "dp": "uTxOJwznT34zLsJ3wzoMINPXvEoKPXGOuHz6FZ1G3LaKKAseCJebPcvREQ7Agvh5hApUYfFFOi6Wf5myFgb9031YDLOKARWHDRVd9Oaw4Lp1ybUY4p3UOqWLK8juXwchTO7m-hIhbKUz4ClIbWG_N1bxmI0PUQJY4eUo_bMCShU",
-    "dq": "RQEvZr1s2Onv9cn0an96uF69WnnQ8nbS3DQ3D0xp4VkTV5lLnQb2OdnncZ8D4pg-4jI2W5U7M9bqS_D5HJL5qmB7mxIS9ll6Pdpv5i6w3-I_WV0yrK5y7QsWSkkl1DESdzqohdlhXV6yXZ-hqrH56PitgNdufIisVzPW7i7-MwE",
-    "qi": "mUumyTJaxQH7o4-XSEUmWVM1yeCwwooL-IW0djxEn6khJbYGetU6nojNh7mHizGf44Gy3NL6gZfzC6jze7iySEbaIVMjkA08fnqe3rhFlxUuTVBS5hnlQSxt-bqc4CN1fybBj3PP2xXV9t08iFADpQRSMVaTyU1JJKd_zbtQC7k"
+    "kid": "",
+    "d": "----",
+    "n": "----",
+    "e": "",
+    "p": "",
+    "q": "",
+    "dp": "",
+    "dq": "",
+    "qi": ""
   },
   "wellKnownUri": "https://auth.factset.com/.well-known/openid-configuration"
 }
