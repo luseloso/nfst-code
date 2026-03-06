@@ -2,7 +2,9 @@ import json
 import os
 import copy
 import asyncio
+import tempfile
 from typing import Dict, Any, List, Optional
+from google.cloud import secretmanager
 from fds.sdk.utils.authentication import ConfidentialClient
 
 from google.adk.agents.llm_agent import LlmAgent
@@ -14,43 +16,79 @@ from google.adk.tools.openapi_tool.auth.auth_helpers import token_to_scheme_cred
 from google.adk.agents.readonly_context import ReadonlyContext
 
 # ---------------------------------------------------------------------------
-# 1. RUNTIME AUTH: User-Delegated Pass-Through
+# 1. RUNTIME AUTH: Secret Manager-Backed JWT
 # ---------------------------------------------------------------------------
-def get_factset_headers(readonly_context: Any = None) -> Dict[str, str]:
-    if not readonly_context:
-        print("Security Warning: No user context provided. Denying access.")
-        return {}
 
-    # 1. Try Gemini Enterprise native injection - THIS IS WHAT GE USES (Production)
-    user_token = getattr(readonly_context, 'auth_token', None) 
+_factset_confidential_client = None
+
+def _get_or_create_factset_client():
+    global _factset_confidential_client
+    if _factset_confidential_client is not None:
+        return _factset_confidential_client
+
+    print("Initializing FactSet ConfidentialClient from Secret Manager...")
+    project_id = os.environ.get("GOOGLE_CLOUD_PROJECT", "nahespe-deploy")
+    secret_id = "factset-jwt-config"
+    name = f"projects/{project_id}/secrets/{secret_id}/versions/latest"
     
-    # 2. Fallback for Local testing (checks session state)
-    if not user_token and hasattr(readonly_context, 'state'):
-        # ADK exposes state as a MappingProxyType dict
-        user_token = readonly_context.state.get('test_auth_token')
+    try:
+        sm_client = secretmanager.SecretManagerServiceClient()
+        response = sm_client.access_secret_version(request={"name": name})
+        secret_payload = response.payload.data
 
-    # Failsafe: Strict enforcement.
-    if not user_token:
-        print("Security Warning: User token missing from context. Denying access.")
+        # ConfidentialClient requires a config_path, so write payload to a temporary file
+        temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".json")
+        try:
+            temp_file.write(secret_payload)
+            temp_file.flush()
+            temp_file.close() # Close to ensure it can be read by ConfidentialClient
+            _factset_confidential_client = ConfidentialClient(config_path=temp_file.name)
+        finally:
+            # Clean up the file as the ConfidentialClient has already parsed the JSON
+            try:
+                os.remove(temp_file.name)
+            except OSError:
+                pass
+    except Exception as e:
+        print(f"Failed to initialize ConfidentialClient from Secret Manager: {e}")
+        # Fallback for local testing
+        config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')
+        if os.path.exists(config_path):
+            print("Falling back to local config.json")
+            _factset_confidential_client = ConfidentialClient(config_path=config_path)
+        else:
+            raise e
+
+    return _factset_confidential_client
+
+def get_factset_headers(readonly_context: Any = None) -> Dict[str, str]:
+    client = _get_or_create_factset_client()
+    if not client:
+        print("Security Warning: FactSet client not initialized. Denying access.")
         return {}
 
-    return {
-        "Authorization": f"Bearer {user_token}",
-        "Content-Type": "application/json"
-    }
+    try:
+        # get_access_token() handles checking expiration and refreshing internally
+        token = client.get_access_token()
+        return {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json"
+        }
+    except Exception as e:
+        print(f"Error fetching FactSet access token: {e}")
+        return {}
 
 
 # ---------------------------------------------------------------------------
-# 2. DEPLOYMENT AUTH: One-time local token for schema fetching
+# 2. DEPLOYMENT AUTH: Initial token for schema fetching
 # ---------------------------------------------------------------------------
 def _get_initial_deployment_auth():
     """
-    Fetches a single token locally so McpToolset can pull down 
+    Fetches a single token so McpToolset can pull down 
     the tool schemas during initialization/deployment.
     """
-    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')
-    client = ConfidentialClient(config_path=config_path)
-    token = client.get_access_token()
+    client = _get_or_create_factset_client()
+    token = client.get_access_token() if client else ""
     
     return token_to_scheme_credential(
         "oauth2Token", "header", "Authorization", token
